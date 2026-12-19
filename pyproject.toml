@@ -1,0 +1,46 @@
+[build-system]
+requires = ["setuptools>=64", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "simulon"
+version = "1.0.0"
+description = "PyTorch-based molecular dynamics engine with optional CUDA kernels, MLIPs, and a CLI agent"
+readme = "README.md"
+license = { file = "LICENSE" }
+requires-python = ">=3.10"
+authors = [
+    { name = "Zongxiao Jin", email = "1727756490@qq.com" },
+]
+dependencies = [
+    "torch>=2.1",
+    "numpy>=1.24",
+    "scipy>=1.10",
+    "torch-geometric>=2.4",
+    "ase>=3.22",
+]
+
+[project.optional-dependencies]
+agent = [
+    "openai>=1.0",
+    "textual>=0.60",
+    "rich>=13.0",
+]
+alchemi = [
+    "mace-torch>=0.3.10",
+    "nvalchemi-toolkit>=0.3.0",
+    "nvalchemi-toolkit-ops>=0.6.0",
+]
+chgnet = [
+    "chgnet>=0.3",
+    "pymatgen>=2023.8",
+]
+dev = [
+    "pytest>=7.4",
+]
+
+[project.scripts]
+simulon = "simulation_agent.main:main"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
